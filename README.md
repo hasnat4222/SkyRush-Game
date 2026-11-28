@@ -1,5 +1,5 @@
 #  SkyRush
-### Dodge. Fly. Survive.
+### Dodge. Fly. Survive
 
 <p align="center">
   <img src="https://img.shields.io/badge/Flutter-Framework-02569B?logo=flutter&logoColor=white" />
