@@ -1,301 +1,380 @@
-# SkyRush
-
+#  SkyRush
 ### Dodge. Fly. Survive.
 
-![Flutter](https://img.shields.io/badge/Flutter-framework-02569B?logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-language-0175C2?logo=dart&logoColor=white)
-![Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-Framework-02569B?logo=flutter&logoColor=white" />
+  <img src="https://img.shields.io/badge/Dart-Language-0175C2?logo=dart&logoColor=white" />
+  <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" />
+  <img src="https://img.shields.io/badge/Version-1.3.0-orange" />
+</p>
 
-## Table of Contents
+<p align="center">
+  <b>A 2D Endless Arcade Flying and Dodging Game Built with Flutter</b>
+</p>
 
-- [Project Overview](#project-overview)
-- [Game Features](#game-features)
-- [Technologies Used](#technologies-used)
-- [Game Characters and Unlocking System](#game-characters-and-unlocking-system)
-- [Game Themes](#game-themes)
-- [Scoring, Coins and Achievement System](#scoring-coins-and-achievement-system)
-- [Project Screenshots](#project-screenshots)
-- [Project Folder Structure](#project-folder-structure)
-- [Dependencies](#dependencies)
-- [Installation and Setup Guide](#installation-and-setup-guide)
-- [How to Run the Game](#how-to-run-the-game)
-- [Development Details](#development-details)
-- [Known Limitations](#known-limitations)
-- [Future Improvements](#future-improvements)
-- [Contributors](#contributors)
+<p align="center">
+  <img src="android/app/src/main/res/drawable-nodpi/skyrush_launcher_art.png" alt="SkyRush Game Artwork" width="200"/>
+</p>
 
-## Project Overview
+---
 
-SkyRush is a 2D endless arcade flying and dodging game built with Flutter and Dart. Tap the screen to flap upward, use gravity to manage the character’s flight, and pass through incoming obstacles. The game is designed as an Android project for a Mobile App Development course.
+##  About the Project
 
-Game scenes, obstacles, coins, power-ups, and characters are drawn with Flutter canvas painting. Short WAV effects are bundled locally and played on Android through `SoundPool`.
+**SkyRush – Dodge. Fly. Survive.** is a 2D endless arcade flying and dodging game developed using Flutter and Dart.
 
-| Project detail | Value |
-| --- | --- |
-| Name | SkyRush |
+The objective is simple: tap the screen to fly upward, avoid incoming obstacles, collect coins, and survive as long as possible. As the game progresses, obstacles become faster and the challenges become tougher, testing the player's timing, focus, and reflexes.
+
+SkyRush offers multiple playable characters, unique game environments, three difficulty modes, collectible power-ups, achievements, and a coin-based unlocking system.
+
+This project was developed as part of our Mobile App Development journey, providing practical experience in Flutter, Dart, game mechanics, UI development, animation, and application design.
+
+| Project Information | Details |
+|---|---|
+| Project Name | SkyRush |
 | Tagline | Dodge. Fly. Survive. |
-| Game type | 2D endless arcade flying / dodge game |
+| Game Genre | 2D Endless Arcade |
 | Framework | Flutter |
-| Language | Dart |
-| Configured target | Android |
-| App version | 1.3.0+5 |
-| Android application ID | `com.example.skyrush` |
+| Programming Language | Dart |
+| Platform | Android |
+| Current Version | 1.3.0+5 |
+| Application ID | `com.example.skyrush` |
 
-## Game Features
+##  Key Features
 
-- **Tap-to-fly controls:** Tapping gives the character an upward flap; gravity continuously pulls it down.
-- **Three difficulty modes:** Choose Easy, Medium, or Hard before each run. Each mode has its own obstacle pace and gap size, with score-based progression during the run.
-- **Independent high scores:** Easy, Medium, and Hard records are saved separately. The previous single high score is retained as the Easy record for existing players.
-- **Obstacles and scoring:** Pass each obstacle to earn a point. The Natural theme uses green pipes; other themes use energy gates or neon barriers.
-- **Coins:** Coins are saved to the device balance as they are collected. They can be spent on characters, themes, and a one-time revive.
-- **Power-ups:** Collect a shield to absorb one collision, a speed boost that slows obstacle movement, or a Coin Magnet that attracts nearby coins.
-- **Reliable Coin Magnet:** Magnet attraction works on coins ahead of or behind the character. Swept collision checks help collect coins that pass through the pickup radius between game frames.
-- **One-time revive:** If the player has at least 50 coins, one revive can be purchased per run. The character returns near the center with a short shield.
-- **Sound effects:** Coin pickups, power-ups, and collisions have sound effects. Flapping and interface actions are silent. The Sound Effects setting controls playback.
-- **Purchase confirmation:** Coin purchases for locked characters and themes require confirmation. Insufficient balances show a clear message; already unlocked items are not charged again.
-- **Progress saved locally:** Coin balance, unlocked items, selected character and theme, achievements, and scores use `shared_preferences`.
-- **Achievements:** Unlock achievements for completing a first run, reaching score milestones, collecting coins, and surviving for a set time.
-- **Game controls:** Pause, resume, restart, or return home. Runs start with a short countdown.
-- **App lifecycle:** Gameplay pauses when the app leaves the foreground and resumes when the app returns.
-- **Android launcher icon:** The app includes custom SkyRush launcher artwork.
-- **Portrait gameplay:** Android orientation is locked to portrait.
+- **Tap-to-Fly Gameplay:** Simple touch controls with gravity-based character movement.
+- **Three Difficulty Modes:** Choose Easy, Medium, or Hard according to your skill level.
+- **Separate High Scores:** Individual high-score records for each difficulty mode.
+- **Dynamic Obstacles:** Avoid different types of obstacles as the challenge increases.
+- **Coin Collection:** Collect coins during gameplay and use them to unlock items.
+- **Multiple Playable Characters:** Choose from five uniquely designed characters.
+- **Custom Game Themes:** Explore different visual environments.
+- **Power-up System:** Use Shield, Speed Boost, and Coin Magnet abilities.
+- **One-time Revive:** Spend 50 coins to continue a run after a collision.
+- **Achievement System:** Unlock achievements by completing different challenges.
+- **Sound Effects:** Audio feedback for coin collection, power-ups, and collisions.
+- **Local Progress Saving:** Save coins, unlocked characters, themes, achievements, and high scores.
+- **Game Controls:** Pause, resume, restart, or return to the home screen.
+- **Custom Launcher Icon:** Original SkyRush application artwork.
+- **Portrait Gameplay:** Designed for Android portrait orientation.
 
-### Difficulty presets
+##  Difficulty Modes
 
-The listed values are the starting settings. Obstacles get faster and gaps tighten as the score increases; each mode has its own limits.
+Players can select their preferred difficulty before starting a run.
 
-| Mode | Starting obstacle speed | Starting gap | Starting interval |
-| --- | ---: | ---: | ---: |
+| Difficulty | Starting Speed | Starting Gap | Obstacle Interval |
+|---|---:|---:|---:|
 | Easy | 170 px/s | 230 px | 1.70 s |
 | Medium | 190 px/s | 208 px | 1.55 s |
 | Hard | 220 px/s | 185 px | 1.36 s |
 
-## Technologies Used
+Obstacle speed increases and gaps become tighter as the player's score progresses.
 
-| Technology | Use in SkyRush |
-| --- | --- |
-| Flutter | Android UI, navigation, animations, and custom painting |
-| Dart | Game state, physics, UI, persistence calls, and game rules |
-| Flutter `Canvas` / `CustomPainter` | Draw game scenes, obstacles, characters, coins, and power-ups |
-| Flutter `Ticker` | Drive the game loop and character animation |
-| Android `SoundPool` and Flutter `MethodChannel` | Play short bundled sound effects |
-| `shared_preferences` | Save game progress locally on the device |
-| Gradle Kotlin DSL | Configure and build the Android application |
+Each difficulty mode maintains its own high-score record.
 
-## Game Characters and Unlocking System
+##  Characters and Unlocking System
 
-Characters are drawn in Dart; separate sprite image files are not required. Purchased characters remain unlocked on the device.
+SkyRush features five playable characters, each with a unique visual design.
 
-| Character | Unlock cost | Design |
-| --- | ---: | --- |
-| Sky | Free | Winged flyer |
-| Bolt | 100 coins | Rocket |
-| Luna | 250 coins | Starship |
-| Blaze | 500 coins | Dragon |
-| Phoenix Drone | 200 coins | Robotic bird with animated wings and a light feather-spark trail |
+| Character | Unlock Cost | Design |
+|---|---:|---|
+| Sky | Free | Winged Flyer |
+| Bolt | 100 Coins | Rocket |
+| Luna | 250 Coins | Starship |
+| Blaze | 500 Coins | Dragon |
+| Phoenix Drone | 200 Coins | Robotic bird with animated wings and feather particles |
 
-## Game Themes
+All characters are custom-drawn using Dart and Flutter Canvas, without requiring separate character sprite images.
 
-Themes change the gameplay background and obstacle appearance. Existing themes and unlocks are retained.
+Purchased characters remain unlocked on the device.
 
-| Theme | Unlock cost | Visual style |
-| --- | ---: | --- |
+##  Game Themes
+
+Players can explore different visual environments while playing.
+
+| Theme | Unlock Cost | Visual Style |
+|---|---:|---|
 | Blue Sky | Free | Original sky and energy gates |
-| Sunset | 150 coins | Warm sunset colors |
-| Aurora | 300 coins | Teal aurora colors |
-| Cosmic | 500 coins | Deep space colors |
-| Natural | Free | Bright sky, clouds, floating islands, green landscape, and green pipes |
-| Neon City | 150 coins | Neon skyline, sunset, perspective grid, and glowing barriers |
+| Sunset | 150 Coins | Warm sunset colors |
+| Aurora | 300 Coins | Teal aurora atmosphere |
+| Cosmic | 500 Coins | Deep space environment |
+| Natural | Free | Clouds, floating islands, green landscape, and pipes |
+| Neon City | 150 Coins | Neon skyline, perspective grid, and glowing barriers |
 
-## Scoring, Coins and Achievement System
+##  Power-up System
 
-### Score and coins
+Power-ups provide special abilities to help players survive longer.
 
-- The score increases by one for each obstacle passed.
-- The current run score is compared with the saved high score for the selected difficulty.
-- Collected coins update the saved balance during gameplay, including before the run ends.
-- Coins are used to unlock characters and themes. One revive costs 50 coins.
+| Power-up | Function |
+|---|---|
+| 🛡️ Shield | Absorbs one collision |
+| ⚡ Speed Boost | Slows obstacle movement |
+| 🧲 Coin Magnet | Attracts nearby coins |
+
+SkyRush also includes a one-time revive option during each run. Players can spend 50 coins to continue playing after a collision.
+
+##  Scoring, Coins and Achievements
+
+### Scoring and Coins
+
+- Earn one point for every obstacle successfully passed.
+- Collect coins during gameplay.
+- Collected coins are saved to the device balance.
+- Spend coins to unlock characters and themes.
+- Use 50 coins for a one-time revive.
+- Compare high scores across Easy, Medium, and Hard modes.
 
 ### Achievements
 
-Achievement unlocks are saved locally.
-
 | Achievement | Requirement |
-| --- | --- |
-| First Flight | Complete the first run |
+|---|---|
+| First Flight | Complete your first run |
 | Rookie | Reach 25 points in one run |
 | Sky Master | Reach 100 points in one run |
 | Coin Hunter | Collect 50 coins in total |
 | Survivor | Survive for 60 seconds in one run |
 
-## Project Screenshots
+Achievement progress and unlocked rewards are saved locally.
 
-There are no in-app screenshots in the project yet. Replace these placeholders with real screenshots before publishing the repository.
+##  Technologies Used
 
-| Home screen | Gameplay | Character selection |
-| --- | --- | --- |
-| Screenshot to be added | Screenshot to be added | Screenshot to be added |
+| Technology | Purpose |
+|---|---|
+| Flutter | Application framework and UI development |
+| Dart | Game logic and application development |
+| Flutter Canvas | Custom 2D graphics rendering |
+| CustomPainter | Drawing characters, obstacles, coins, and environments |
+| Flutter Ticker | Game loop and character animation |
+| shared_preferences | Local game progress storage |
+| Android SoundPool | Playing short sound effects |
+| Flutter MethodChannel | Communication with native Android functionality |
+| Gradle Kotlin DSL | Android build configuration |
 
-| Themes | Achievements | Game over |
-| --- | --- | --- |
-| Screenshot to be added | Screenshot to be added | Screenshot to be added |
+##  Project Screenshots
 
-## Project Folder Structure
+Gameplay screenshots and interface previews will be added to this section.
+
+<!-- Add actual screenshots here after uploading them to the repository. -->
+
+## Project Structure
 
 ```text
 SkyRush/
 ├── android/
 │   └── app/src/main/
-│       ├── kotlin/com/example/skyrush/MainActivity.kt  # Android sound channel
-│       └── res/                                        # Launcher icon and launch themes
+│       ├── kotlin/com/example/skyrush/
+│       │   └── MainActivity.kt
+│       └── res/
+│
 ├── assets/
-│   └── audio/                                          # Bundled WAV effects
+│   └── audio/
+│       ├── coin.wav
+│       ├── collision_smooth.wav
+│       └── power_up.wav
+│
 ├── lib/
 │   ├── game/
 │   │   ├── coin.dart
-│   │   ├── feather_particle.dart                       # Phoenix feather particles
+│   │   ├── feather_particle.dart
 │   │   ├── obstacle.dart
 │   │   ├── player.dart
 │   │   ├── power_up.dart
-│   │   └── sky_rush_game.dart                           # Simulation and game rules
+│   │   └── sky_rush_game.dart
+│   │
 │   ├── models/
 │   │   ├── achievement_model.dart
 │   │   ├── character_model.dart
-│   │   ├── game_difficulty.dart                        # Easy, Medium, and Hard modes
+│   │   ├── game_difficulty.dart
 │   │   └── sky_theme_model.dart
+│   │
 │   ├── screens/
 │   │   ├── achievement_screen.dart
 │   │   ├── character_screen.dart
-│   │   ├── difficulty_screen.dart                      # Mode selection and records
+│   │   ├── difficulty_screen.dart
 │   │   ├── game_over_screen.dart
-│   │   ├── game_screen.dart                            # Game loop and scene painting
+│   │   ├── game_screen.dart
 │   │   ├── high_score_screen.dart
 │   │   ├── home_screen.dart
 │   │   ├── settings_screen.dart
 │   │   ├── splash_screen.dart
 │   │   └── theme_screen.dart
+│   │
 │   ├── services/
 │   │   ├── audio_service.dart
-│   │   └── storage_service.dart                        # Scores, coins, and unlocks
+│   │   └── storage_service.dart
+│   │
 │   ├── widgets/
 │   │   ├── character_painter.dart
 │   │   ├── game_button.dart
 │   │   └── score_display.dart
+│   │
 │   └── main.dart
+│
 ├── test/
 │   ├── sky_rush_game_test.dart
 │   ├── storage_service_test.dart
 │   └── widget_test.dart
+│
 ├── analysis_options.yaml
 ├── pubspec.yaml
 ├── pubspec.lock
 └── README.md
 ```
 
-## Dependencies
+##  Dependencies
 
-Versions below come from `pubspec.yaml`.
+### Runtime Dependencies
 
-### Runtime dependencies
+| Package | Version | Purpose |
+|---|---|---|
+| Flutter | Flutter SDK | Application framework |
+| shared_preferences | ^2.2.2 | Local game progress storage |
+| cupertino_icons | ^1.0.6 | Icon package |
 
-| Dependency | Version / source | Purpose |
-| --- | --- | --- |
-| `flutter` | Flutter SDK | App framework and Material UI |
-| `shared_preferences` | `^2.2.2` | Local game progress storage |
-| `cupertino_icons` | `^1.0.6` | Declared icon package |
+### Development Dependencies
 
-### Development dependencies
+| Package | Version | Purpose |
+|---|---|---|
+| flutter_test | Flutter SDK | Automated testing |
+| flutter_lints | ^3.0.0 | Code quality and lint rules |
 
-| Dependency | Version / source | Purpose |
-| --- | --- | --- |
-| `flutter_test` | Flutter SDK | Widget and game logic tests |
-| `flutter_lints` | `^3.0.0` | Dart and Flutter lint rules |
+**Dart SDK Constraint:** `>=3.0.0 <4.0.0`
 
-The Dart SDK constraint is `>=3.0.0 <4.0.0`. Audio playback uses Android’s native `SoundPool`; no audio-player package is declared.
+Audio playback uses Android's native SoundPool through a Flutter MethodChannel.
 
-## Installation and Setup Guide
+##  Getting Started
 
-1. Install the Flutter SDK and Android Studio with the Android SDK and platform tools.
-2. Start an Android emulator or prepare a physical Android device with USB debugging enabled.
-3. Clone or download this repository and open a terminal in the folder containing `pubspec.yaml`.
-4. Check the Android and Flutter setup:
+Follow these steps to run SkyRush on your development environment.
 
-   ```bash
-   flutter doctor -v
-   ```
+### Prerequisites
 
-5. Fetch the Dart packages:
+- Flutter SDK
+- Dart SDK
+- Android Studio or VS Code
+- Android SDK and platform tools
+- Android Emulator or physical Android device
 
-   ```bash
-   flutter pub get
-   ```
+### 1. Clone the Repository
 
-Accept the USB debugging prompt on a connected device. If Flutter reports missing Android SDK licenses, follow the instructions from `flutter doctor`.
+```bash
+git clone https://github.com/hasnat4222/SkyRush-Game.git
+```
 
-## How to Run the Game
+### 2. Navigate to the Project
 
-Connect an Android device or start an emulator. From the project root, run:
+```bash
+cd SkyRush-Game
+```
+
+### 3. Check Your Flutter Environment
+
+```bash
+flutter doctor -v
+```
+
+### 4. Install Dependencies
+
+```bash
+flutter pub get
+```
+
+### 5. Run the Application
+
+Connect an Android device or start an emulator.
 
 ```bash
 flutter devices
 flutter run
 ```
 
-To target a particular connected device, use its ID from `flutter devices`:
+To run on a specific device:
 
 ```bash
 flutter run -d DEVICE_ID
 ```
 
-Run the automated test suite with:
+## 📱 Build APK
 
-```bash
-flutter test
-```
-
-To build an APK for local installation:
+To generate an Android release APK, run:
 
 ```bash
 flutter build apk --release
 ```
 
-The APK is written to `build/app/outputs/flutter-apk/app-release.apk`. The current Gradle release build uses the debug signing configuration; set up a private release keystore before public distribution.
+The generated APK will be available at:
 
-## Development Details
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
 
-- `main.dart` initializes Flutter, sets portrait orientation, initializes local storage and sound settings, and opens the splash screen.
-- `DifficultyScreen` lets the player select a mode and displays that mode's saved high score before a run.
-- `SkyRushGame` owns movement, gravity, obstacle patterns, scoring, coins, power-ups, magnet behavior, collisions, and Phoenix particle state. The selected difficulty determines the run's starting balance and progression limits.
-- Coin magnet movement includes a swept pickup check so that coins are not missed when crossing the collection radius between frames.
-- `GameScreen` uses a `Ticker` for simulation and painting. Its frame delta is capped so a long pause does not cause a large simulation jump.
-- The Natural and Neon City scenes are custom-painted in `game_screen.dart`; the other themes retain the classic scene with theme-specific colors.
-- `CharacterPainter` draws the five characters. Phoenix Drone wings flap with the game timer, and a capped set of short-lived feather particles is removed as it expires.
-- `StorageService` uses `shared_preferences`. Existing Easy score, coin balance, characters, themes, and achievements are preserved. Medium and Hard scores use separate keys.
-- Coins are credited as they are collected. Coin spending is serialized and checked against the current balance, and character/theme purchases are idempotent.
-- `AudioService` sends coin, power-up, and collision sound events to Android `SoundPool`. Flapping and interface actions are silent. The Sound Effects setting is stored locally, and repeated effects have a brief cooldown to limit overlap.
-- The Android application ID is `com.example.skyrush`. Install an update over the existing app without uninstalling it, and use the same signing key to preserve local data.
-- Android orientation is restricted to portrait. No `web/` or `ios/` platform folders are included.
+**Note:** The current Gradle release build uses the debug signing configuration. A private release keystore should be configured before public distribution.
 
-## Known Limitations
+##  Testing
 
-- Progress is stored on the device only. It is not synchronized with a server and can be lost if app data is cleared or the app is uninstalled.
-- The Android release build currently uses debug signing. A private release keystore is needed before distributing publicly.
-- Automated Flutter tests pass. A release APK could not be verified in this build environment because Gradle stops during settings initialization (`The settings are not yet available for build`). No Android device or emulator was available for gameplay verification.
+The project includes automated tests for game logic, local storage, and widget behavior.
 
-## Future Improvements
+Run the test suite using:
 
-The following are proposed ideas and are not current features:
+```bash
+flutter test
+```
 
-- Configure and document a production Android release signing setup.
-- Add cloud backup or progress synchronization across devices.
-- Add more automated coverage for purchase confirmation screens and the Android sound channel.
-- Add adjustable controls and accessibility settings.
-- Capture real app screenshots and add them to the repository.
+##  Development Details
 
-## Contributors
+- `main.dart` initializes Flutter, portrait orientation, local storage, and sound settings.
+- `SkyRushGame` manages movement, gravity, obstacle patterns, scoring, coins, power-ups, collisions, and particle state.
+- `GameScreen` uses a Ticker-based game loop for simulation and rendering.
+- `CharacterPainter` draws all five playable characters.
+- Phoenix Drone includes animated wings and optimized feather particle effects.
+- `StorageService` manages local scores, coins, unlocked characters, themes, and achievements using shared_preferences.
+- Difficulty-specific high scores are stored separately.
+- Coin Magnet uses swept pickup checks to improve coin collection reliability.
+- Purchase operations check the current balance and prevent repeated charges for already unlocked items.
+- `AudioService` communicates with Android SoundPool to play short sound effects.
+- Gameplay automatically pauses when the application moves to the background.
+- Android gameplay is restricted to portrait orientation.
 
-Contributor names and IDs were not available in the project files. Replace these placeholders with verified details:
+##  Known Limitations
 
-- [Contributor name] — [Contribution]
-- [Contributor name] — [Contribution]
+- Game progress is stored locally and is not synchronized with a cloud server.
+- Clearing application data or uninstalling the game may remove saved progress.
+- Production Android release signing has not yet been configured.
+- The current project targets Android and does not include iOS or Web platform folders.
 
+##  Future Improvements
+
+- Production-ready Android release signing.
+- Cloud backup and cross-device progress synchronization.
+- More playable characters and game environments.
+- Additional game modes and challenges.
+- More accessibility and customizable control options.
+- Expanded automated testing.
+- Additional gameplay animations and visual effects.
+
+##  Contributors
+
+Developed with dedication by:
+
+**Hasnat Hossain**  
+Computer Science and Engineering  
+[GitHub Profile](https://github.com/hasnat4222)
+
+**Shahriar Asif**  
+Project Collaborator
+
+---
+
+##  Project Links
+
+- **GitHub Repository:** https://github.com/hasnat4222/SkyRush-Game
+- **Gameplay Trailer:** Coming Soon
+- **Android APK:** Coming Soon
+
+---
+
+<p align="center">
+  <b>SkyRush – Dodge. Fly. Survive.</b>
+  <br/>
+  Built with Flutter and Dart ❤️
+  <br/><br/>
+  <i>Every great journey starts with a first project.</i>
+</p>
